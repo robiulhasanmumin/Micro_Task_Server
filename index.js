@@ -66,6 +66,31 @@ async function run() {
       }
     });
 
+
+
+    // best workers route
+// best workers route
+app.get('/best-workers', async (req, res) => {
+    try {
+        const result = await userCollection
+            .find({ role: "worker" })
+            .sort({ coins: -1 })       
+            .limit(6)
+            .toArray();  
+        
+        res.send(result);
+    } catch (error) {
+        console.error("Error:", error);
+        res.status(500).send({ message: "Error fetching best workers" });
+    }
+});
+
+
+
+
+
+
+    
     console.log("Successfully connected to MongoDB!");
   } catch (err) {
     console.error("MongoDB Connection Error:", err);
